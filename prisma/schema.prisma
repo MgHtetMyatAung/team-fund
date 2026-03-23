@@ -1,0 +1,104 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id    String @id @default(cuid())
+  name  String
+  email String @unique
+  role  String @default("MEMBER") // "ADMIN" | "MEMBER"
+
+  wallet          Wallet?
+  contributions   EventContribution[]
+  participantSpin ParticipantSpin[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Wallet {
+  id      String @id @default(cuid())
+  userId  String @unique
+  balance Float  @default(0)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model TeamWallet {
+  id      String @id @default(cuid())
+  balance Float  @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model TeamEvent {
+  id           String @id @default(cuid())
+  title        String
+  description  String @default("")
+  targetAmount Float
+  currentPool  Float  @default(0)
+  status       String @default("OPEN") // "OPEN" | "CLOSED"
+
+  expenses      EventExpense[]
+  contributions EventContribution[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model EventExpense {
+  id          String @id @default(cuid())
+  eventId     String
+  description String
+  amount      Float
+
+  event TeamEvent @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+}
+
+model EventContribution {
+  id      String @id @default(cuid())
+  userId  String
+  eventId String
+  amount  Float
+
+  user  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  event TeamEvent @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+}
+
+model SpinWheel {
+  id     String @id @default(cuid())
+  title  String
+  prizes String // JSON string of prize array
+
+  participants ParticipantSpin[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model ParticipantSpin {
+  id          String @id @default(cuid())
+  userId      String
+  spinWheelId String
+  result      String // the prize won
+
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  spinWheel SpinWheel @relation(fields: [spinWheelId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  @@unique([userId, spinWheelId])
+}
