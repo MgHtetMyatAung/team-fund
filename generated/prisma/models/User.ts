@@ -193,6 +193,7 @@ export type UserWhereInput = {
   wallet?: Prisma.XOR<Prisma.WalletNullableScalarRelationFilter, Prisma.WalletWhereInput> | null
   contributions?: Prisma.EventContributionListRelationFilter
   participantSpin?: Prisma.ParticipantSpinListRelationFilter
+  pocketClaims?: Prisma.PocketClaimListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -205,6 +206,7 @@ export type UserOrderByWithRelationInput = {
   wallet?: Prisma.WalletOrderByWithRelationInput
   contributions?: Prisma.EventContributionOrderByRelationAggregateInput
   participantSpin?: Prisma.ParticipantSpinOrderByRelationAggregateInput
+  pocketClaims?: Prisma.PocketClaimOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -220,6 +222,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   wallet?: Prisma.XOR<Prisma.WalletNullableScalarRelationFilter, Prisma.WalletWhereInput> | null
   contributions?: Prisma.EventContributionListRelationFilter
   participantSpin?: Prisma.ParticipantSpinListRelationFilter
+  pocketClaims?: Prisma.PocketClaimListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -256,6 +259,7 @@ export type UserCreateInput = {
   wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
   contributions?: Prisma.EventContributionCreateNestedManyWithoutUserInput
   participantSpin?: Prisma.ParticipantSpinCreateNestedManyWithoutUserInput
+  pocketClaims?: Prisma.PocketClaimCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -268,6 +272,7 @@ export type UserUncheckedCreateInput = {
   wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
   contributions?: Prisma.EventContributionUncheckedCreateNestedManyWithoutUserInput
   participantSpin?: Prisma.ParticipantSpinUncheckedCreateNestedManyWithoutUserInput
+  pocketClaims?: Prisma.PocketClaimUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -280,6 +285,7 @@ export type UserUpdateInput = {
   wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
   contributions?: Prisma.EventContributionUpdateManyWithoutUserNestedInput
   participantSpin?: Prisma.ParticipantSpinUpdateManyWithoutUserNestedInput
+  pocketClaims?: Prisma.PocketClaimUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -292,6 +298,7 @@ export type UserUncheckedUpdateInput = {
   wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
   contributions?: Prisma.EventContributionUncheckedUpdateManyWithoutUserNestedInput
   participantSpin?: Prisma.ParticipantSpinUncheckedUpdateManyWithoutUserNestedInput
+  pocketClaims?: Prisma.PocketClaimUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -403,6 +410,20 @@ export type UserUpdateOneRequiredWithoutParticipantSpinNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutParticipantSpinInput, Prisma.UserUpdateWithoutParticipantSpinInput>, Prisma.UserUncheckedUpdateWithoutParticipantSpinInput>
 }
 
+export type UserCreateNestedOneWithoutPocketClaimsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPocketClaimsInput, Prisma.UserUncheckedCreateWithoutPocketClaimsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPocketClaimsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutPocketClaimsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPocketClaimsInput, Prisma.UserUncheckedCreateWithoutPocketClaimsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPocketClaimsInput
+  upsert?: Prisma.UserUpsertWithoutPocketClaimsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutPocketClaimsInput, Prisma.UserUpdateWithoutPocketClaimsInput>, Prisma.UserUncheckedUpdateWithoutPocketClaimsInput>
+}
+
 export type UserCreateWithoutWalletInput = {
   id?: string
   name: string
@@ -412,6 +433,7 @@ export type UserCreateWithoutWalletInput = {
   updatedAt?: Date | string
   contributions?: Prisma.EventContributionCreateNestedManyWithoutUserInput
   participantSpin?: Prisma.ParticipantSpinCreateNestedManyWithoutUserInput
+  pocketClaims?: Prisma.PocketClaimCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutWalletInput = {
@@ -423,6 +445,7 @@ export type UserUncheckedCreateWithoutWalletInput = {
   updatedAt?: Date | string
   contributions?: Prisma.EventContributionUncheckedCreateNestedManyWithoutUserInput
   participantSpin?: Prisma.ParticipantSpinUncheckedCreateNestedManyWithoutUserInput
+  pocketClaims?: Prisma.PocketClaimUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutWalletInput = {
@@ -450,6 +473,7 @@ export type UserUpdateWithoutWalletInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   contributions?: Prisma.EventContributionUpdateManyWithoutUserNestedInput
   participantSpin?: Prisma.ParticipantSpinUpdateManyWithoutUserNestedInput
+  pocketClaims?: Prisma.PocketClaimUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutWalletInput = {
@@ -461,6 +485,7 @@ export type UserUncheckedUpdateWithoutWalletInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   contributions?: Prisma.EventContributionUncheckedUpdateManyWithoutUserNestedInput
   participantSpin?: Prisma.ParticipantSpinUncheckedUpdateManyWithoutUserNestedInput
+  pocketClaims?: Prisma.PocketClaimUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutContributionsInput = {
@@ -472,6 +497,7 @@ export type UserCreateWithoutContributionsInput = {
   updatedAt?: Date | string
   wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
   participantSpin?: Prisma.ParticipantSpinCreateNestedManyWithoutUserInput
+  pocketClaims?: Prisma.PocketClaimCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutContributionsInput = {
@@ -483,6 +509,7 @@ export type UserUncheckedCreateWithoutContributionsInput = {
   updatedAt?: Date | string
   wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
   participantSpin?: Prisma.ParticipantSpinUncheckedCreateNestedManyWithoutUserInput
+  pocketClaims?: Prisma.PocketClaimUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutContributionsInput = {
@@ -510,6 +537,7 @@ export type UserUpdateWithoutContributionsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
   participantSpin?: Prisma.ParticipantSpinUpdateManyWithoutUserNestedInput
+  pocketClaims?: Prisma.PocketClaimUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutContributionsInput = {
@@ -521,6 +549,7 @@ export type UserUncheckedUpdateWithoutContributionsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
   participantSpin?: Prisma.ParticipantSpinUncheckedUpdateManyWithoutUserNestedInput
+  pocketClaims?: Prisma.PocketClaimUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutParticipantSpinInput = {
@@ -532,6 +561,7 @@ export type UserCreateWithoutParticipantSpinInput = {
   updatedAt?: Date | string
   wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
   contributions?: Prisma.EventContributionCreateNestedManyWithoutUserInput
+  pocketClaims?: Prisma.PocketClaimCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutParticipantSpinInput = {
@@ -543,6 +573,7 @@ export type UserUncheckedCreateWithoutParticipantSpinInput = {
   updatedAt?: Date | string
   wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
   contributions?: Prisma.EventContributionUncheckedCreateNestedManyWithoutUserInput
+  pocketClaims?: Prisma.PocketClaimUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutParticipantSpinInput = {
@@ -570,6 +601,7 @@ export type UserUpdateWithoutParticipantSpinInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
   contributions?: Prisma.EventContributionUpdateManyWithoutUserNestedInput
+  pocketClaims?: Prisma.PocketClaimUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutParticipantSpinInput = {
@@ -581,6 +613,71 @@ export type UserUncheckedUpdateWithoutParticipantSpinInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
   contributions?: Prisma.EventContributionUncheckedUpdateManyWithoutUserNestedInput
+  pocketClaims?: Prisma.PocketClaimUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutPocketClaimsInput = {
+  id?: string
+  name: string
+  email: string
+  role?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
+  contributions?: Prisma.EventContributionCreateNestedManyWithoutUserInput
+  participantSpin?: Prisma.ParticipantSpinCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutPocketClaimsInput = {
+  id?: string
+  name: string
+  email: string
+  role?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
+  contributions?: Prisma.EventContributionUncheckedCreateNestedManyWithoutUserInput
+  participantSpin?: Prisma.ParticipantSpinUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutPocketClaimsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutPocketClaimsInput, Prisma.UserUncheckedCreateWithoutPocketClaimsInput>
+}
+
+export type UserUpsertWithoutPocketClaimsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutPocketClaimsInput, Prisma.UserUncheckedUpdateWithoutPocketClaimsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutPocketClaimsInput, Prisma.UserUncheckedCreateWithoutPocketClaimsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutPocketClaimsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutPocketClaimsInput, Prisma.UserUncheckedUpdateWithoutPocketClaimsInput>
+}
+
+export type UserUpdateWithoutPocketClaimsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
+  contributions?: Prisma.EventContributionUpdateManyWithoutUserNestedInput
+  participantSpin?: Prisma.ParticipantSpinUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutPocketClaimsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
+  contributions?: Prisma.EventContributionUncheckedUpdateManyWithoutUserNestedInput
+  participantSpin?: Prisma.ParticipantSpinUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -591,11 +688,13 @@ export type UserUncheckedUpdateWithoutParticipantSpinInput = {
 export type UserCountOutputType = {
   contributions: number
   participantSpin: number
+  pocketClaims: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   contributions?: boolean | UserCountOutputTypeCountContributionsArgs
   participantSpin?: boolean | UserCountOutputTypeCountParticipantSpinArgs
+  pocketClaims?: boolean | UserCountOutputTypeCountPocketClaimsArgs
 }
 
 /**
@@ -622,6 +721,13 @@ export type UserCountOutputTypeCountParticipantSpinArgs<ExtArgs extends runtime.
   where?: Prisma.ParticipantSpinWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountPocketClaimsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PocketClaimWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -633,6 +739,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   wallet?: boolean | Prisma.User$walletArgs<ExtArgs>
   contributions?: boolean | Prisma.User$contributionsArgs<ExtArgs>
   participantSpin?: boolean | Prisma.User$participantSpinArgs<ExtArgs>
+  pocketClaims?: boolean | Prisma.User$pocketClaimsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -668,6 +775,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   wallet?: boolean | Prisma.User$walletArgs<ExtArgs>
   contributions?: boolean | Prisma.User$contributionsArgs<ExtArgs>
   participantSpin?: boolean | Prisma.User$participantSpinArgs<ExtArgs>
+  pocketClaims?: boolean | Prisma.User$pocketClaimsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -679,6 +787,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     wallet: Prisma.$WalletPayload<ExtArgs> | null
     contributions: Prisma.$EventContributionPayload<ExtArgs>[]
     participantSpin: Prisma.$ParticipantSpinPayload<ExtArgs>[]
+    pocketClaims: Prisma.$PocketClaimPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1084,6 +1193,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   wallet<T extends Prisma.User$walletArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$walletArgs<ExtArgs>>): Prisma.Prisma__WalletClient<runtime.Types.Result.GetResult<Prisma.$WalletPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   contributions<T extends Prisma.User$contributionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$contributionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EventContributionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   participantSpin<T extends Prisma.User$participantSpinArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$participantSpinArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ParticipantSpinPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  pocketClaims<T extends Prisma.User$pocketClaimsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$pocketClaimsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PocketClaimPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1574,6 +1684,30 @@ export type User$participantSpinArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   distinct?: Prisma.ParticipantSpinScalarFieldEnum | Prisma.ParticipantSpinScalarFieldEnum[]
+}
+
+/**
+ * User.pocketClaims
+ */
+export type User$pocketClaimsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PocketClaim
+   */
+  select?: Prisma.PocketClaimSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PocketClaim
+   */
+  omit?: Prisma.PocketClaimOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PocketClaimInclude<ExtArgs> | null
+  where?: Prisma.PocketClaimWhereInput
+  orderBy?: Prisma.PocketClaimOrderByWithRelationInput | Prisma.PocketClaimOrderByWithRelationInput[]
+  cursor?: Prisma.PocketClaimWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PocketClaimScalarFieldEnum | Prisma.PocketClaimScalarFieldEnum[]
 }
 
 /**

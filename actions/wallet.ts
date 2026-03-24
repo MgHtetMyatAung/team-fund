@@ -46,6 +46,17 @@ export async function mintCoins(
     data: { balance: { increment: amount } },
   });
 
+  // RECORD TRANSACTION
+  await prisma.transaction.create({
+    data: {
+      type: "MINT",
+      amount,
+      description: `Minted ${amount} coins to ${target.name}`,
+      senderId: adminId,
+      receiverId: targetMemberId,
+    },
+  });
+
   revalidatePath("/dashboard");
   return { success: true, message: `Minted ${amount} coins to ${target.name}` };
 }
@@ -78,6 +89,17 @@ export async function transferCoins(
       data: { balance: { increment: amount } },
     });
 
+    // RECORD TRANSACTION
+    await prisma.transaction.create({
+      data: {
+        type: "TRANSFER",
+        amount,
+        description: `Transferred ${amount} to Team Wallet`,
+        senderId,
+        receiverId: "TEAM_WALLET",
+      },
+    });
+
     revalidatePath("/dashboard");
     return { success: true, message: `Transferred ${amount} to Team Wallet` };
   }
@@ -92,6 +114,17 @@ export async function transferCoins(
   await prisma.wallet.update({
     where: { id: receiver.wallet!.id },
     data: { balance: { increment: amount } },
+  });
+
+  // RECORD TRANSACTION
+  await prisma.transaction.create({
+    data: {
+      type: "TRANSFER",
+      amount,
+      description: `Transferred ${amount} coins to ${receiver.name}`,
+      senderId,
+      receiverId,
+    },
   });
 
   revalidatePath("/dashboard");
@@ -165,6 +198,18 @@ export async function contributeToEvent(
     data: { userId: memberId, eventId, amount },
   });
 
+  // RECORD TRANSACTION
+  await prisma.transaction.create({
+    data: {
+      type: "CONTRIBUTION",
+      amount,
+      description: `Contributed ${amount} coins to "${event.title}"`,
+      senderId: memberId,
+      receiverId: "EVENT_POOL",
+      referenceId: eventId,
+    },
+  });
+
   revalidatePath("/dashboard");
   revalidatePath("/dashboard/events");
   return { success: true, message: `Contributed ${amount} coins to "${event.title}"` };
@@ -201,6 +246,18 @@ export async function settleEvent(adminId: string, eventId: string) {
     });
   }
 
+  // RECORD TRANSACTION
+  await prisma.transaction.create({
+    data: {
+      type: "SETTLEMENT",
+      amount: surplus,
+      description: `Event "${event.title}" settled. Surplus: ${surplus} coins`,
+      senderId: "EVENT_POOL",
+      receiverId: "TEAM_WALLET",
+      referenceId: eventId,
+    },
+  });
+
   revalidatePath("/dashboard");
   revalidatePath("/dashboard/events");
   return {
@@ -232,6 +289,17 @@ export async function createUtilityBill(
   await prisma.teamWallet.update({
     where: { id: teamWallet.id },
     data: { balance: { decrement: amount } },
+  });
+
+  // RECORD TRANSACTION
+  await prisma.transaction.create({
+    data: {
+      type: "BILL",
+      amount,
+      description: `Utility bill "${description}" of ${amount} coins deducted`,
+      senderId: "TEAM_WALLET",
+      receiverId: "UTILITY",
+    },
   });
 
   revalidatePath("/dashboard");

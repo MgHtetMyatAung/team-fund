@@ -10,6 +10,10 @@ import {
   Coins,
   Menu,
   X,
+  Users,
+  Banknote,
+  Gamepad2,
+  History,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useState } from "react";
@@ -18,6 +22,9 @@ const navLinks = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { href: "/dashboard/events", label: "Events", icon: CalendarDays },
   { href: "/dashboard/spin", label: "Spin Wheel", icon: Disc3 },
+  { href: "/dashboard/pocket", label: "Pocket Coins", icon: Banknote },
+  { href: "/dashboard/history", label: "Audit History", icon: History },
+  { href: "/dashboard/members", label: "Members", icon: Users },
   { href: "/dashboard/settings", label: "Settings", icon: Settings },
 ];
 

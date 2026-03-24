@@ -16,6 +16,7 @@ model User {
   wallet          Wallet?
   contributions   EventContribution[]
   participantSpin ParticipantSpin[]
+  pocketClaims    PocketClaim[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -101,4 +102,53 @@ model ParticipantSpin {
   createdAt DateTime @default(now())
 
   @@unique([userId, spinWheelId])
+}
+
+model Pocket {
+  id              String   @id @default(cuid())
+  title           String
+  totalAmount     Float
+  totalMembers    Int
+  remainingAmount Float
+  
+  claims          PocketClaim[]
+
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model PocketClaim {
+  id        String   @id @default(cuid())
+  pocketId  String
+  userId    String
+  amount    Float
+
+  pocket    Pocket   @relation(fields: [pocketId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  @@unique([pocketId, userId])
+}
+
+model ToyType {
+  id           String   @id @default(cuid())
+  name         String
+  emoji        String
+  value        Float
+  gripStrength Float
+
+  createdAt    DateTime @default(now())
+}
+
+model Transaction {
+  id          String   @id @default(cuid())
+  type        String   // "MINT" | "TRANSFER" | "CONTRIBUTION" | "SETTLEMENT" | "BILL" | "POCKET_CLAIM" | "SPIN_WIN"
+  amount      Float
+  description String
+  senderId    String?
+  receiverId  String?
+  referenceId String?  // Optional ID for correlating with other models (EventId, PocketId, etc.)
+
+  createdAt   DateTime @default(now())
 }

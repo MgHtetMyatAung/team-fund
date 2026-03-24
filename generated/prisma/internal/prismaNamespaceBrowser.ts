@@ -58,7 +58,11 @@ export const ModelName = {
   EventExpense: 'EventExpense',
   EventContribution: 'EventContribution',
   SpinWheel: 'SpinWheel',
-  ParticipantSpin: 'ParticipantSpin'
+  ParticipantSpin: 'ParticipantSpin',
+  Pocket: 'Pocket',
+  PocketClaim: 'PocketClaim',
+  ToyType: 'ToyType',
+  Transaction: 'Transaction'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -165,10 +169,68 @@ export const ParticipantSpinScalarFieldEnum = {
 export type ParticipantSpinScalarFieldEnum = (typeof ParticipantSpinScalarFieldEnum)[keyof typeof ParticipantSpinScalarFieldEnum]
 
 
+export const PocketScalarFieldEnum = {
+  id: 'id',
+  title: 'title',
+  totalAmount: 'totalAmount',
+  totalMembers: 'totalMembers',
+  remainingAmount: 'remainingAmount',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PocketScalarFieldEnum = (typeof PocketScalarFieldEnum)[keyof typeof PocketScalarFieldEnum]
+
+
+export const PocketClaimScalarFieldEnum = {
+  id: 'id',
+  pocketId: 'pocketId',
+  userId: 'userId',
+  amount: 'amount',
+  createdAt: 'createdAt'
+} as const
+
+export type PocketClaimScalarFieldEnum = (typeof PocketClaimScalarFieldEnum)[keyof typeof PocketClaimScalarFieldEnum]
+
+
+export const ToyTypeScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  emoji: 'emoji',
+  value: 'value',
+  gripStrength: 'gripStrength',
+  createdAt: 'createdAt'
+} as const
+
+export type ToyTypeScalarFieldEnum = (typeof ToyTypeScalarFieldEnum)[keyof typeof ToyTypeScalarFieldEnum]
+
+
+export const TransactionScalarFieldEnum = {
+  id: 'id',
+  type: 'type',
+  amount: 'amount',
+  description: 'description',
+  senderId: 'senderId',
+  receiverId: 'receiverId',
+  referenceId: 'referenceId',
+  createdAt: 'createdAt'
+} as const
+
+export type TransactionScalarFieldEnum = (typeof TransactionScalarFieldEnum)[keyof typeof TransactionScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const NullsOrder = {
+  first: 'first',
+  last: 'last'
+} as const
+
+export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 

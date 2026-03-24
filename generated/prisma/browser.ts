@@ -57,3 +57,23 @@ export type SpinWheel = Prisma.SpinWheelModel
  * 
  */
 export type ParticipantSpin = Prisma.ParticipantSpinModel
+/**
+ * Model Pocket
+ * 
+ */
+export type Pocket = Prisma.PocketModel
+/**
+ * Model PocketClaim
+ * 
+ */
+export type PocketClaim = Prisma.PocketClaimModel
+/**
+ * Model ToyType
+ * 
+ */
+export type ToyType = Prisma.ToyTypeModel
+/**
+ * Model Transaction
+ * 
+ */
+export type Transaction = Prisma.TransactionModel

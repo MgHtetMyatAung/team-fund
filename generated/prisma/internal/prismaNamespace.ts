@@ -391,7 +391,11 @@ export const ModelName = {
   EventExpense: 'EventExpense',
   EventContribution: 'EventContribution',
   SpinWheel: 'SpinWheel',
-  ParticipantSpin: 'ParticipantSpin'
+  ParticipantSpin: 'ParticipantSpin',
+  Pocket: 'Pocket',
+  PocketClaim: 'PocketClaim',
+  ToyType: 'ToyType',
+  Transaction: 'Transaction'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -407,7 +411,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "wallet" | "teamWallet" | "teamEvent" | "eventExpense" | "eventContribution" | "spinWheel" | "participantSpin"
+    modelProps: "user" | "wallet" | "teamWallet" | "teamEvent" | "eventExpense" | "eventContribution" | "spinWheel" | "participantSpin" | "pocket" | "pocketClaim" | "toyType" | "transaction"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1003,6 +1007,302 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Pocket: {
+      payload: Prisma.$PocketPayload<ExtArgs>
+      fields: Prisma.PocketFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PocketFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PocketPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PocketFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PocketPayload>
+        }
+        findFirst: {
+          args: Prisma.PocketFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PocketPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PocketFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PocketPayload>
+        }
+        findMany: {
+          args: Prisma.PocketFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PocketPayload>[]
+        }
+        create: {
+          args: Prisma.PocketCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PocketPayload>
+        }
+        createMany: {
+          args: Prisma.PocketCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PocketCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PocketPayload>[]
+        }
+        delete: {
+          args: Prisma.PocketDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PocketPayload>
+        }
+        update: {
+          args: Prisma.PocketUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PocketPayload>
+        }
+        deleteMany: {
+          args: Prisma.PocketDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PocketUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PocketUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PocketPayload>[]
+        }
+        upsert: {
+          args: Prisma.PocketUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PocketPayload>
+        }
+        aggregate: {
+          args: Prisma.PocketAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePocket>
+        }
+        groupBy: {
+          args: Prisma.PocketGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PocketGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PocketCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PocketCountAggregateOutputType> | number
+        }
+      }
+    }
+    PocketClaim: {
+      payload: Prisma.$PocketClaimPayload<ExtArgs>
+      fields: Prisma.PocketClaimFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PocketClaimFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PocketClaimPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PocketClaimFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PocketClaimPayload>
+        }
+        findFirst: {
+          args: Prisma.PocketClaimFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PocketClaimPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PocketClaimFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PocketClaimPayload>
+        }
+        findMany: {
+          args: Prisma.PocketClaimFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PocketClaimPayload>[]
+        }
+        create: {
+          args: Prisma.PocketClaimCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PocketClaimPayload>
+        }
+        createMany: {
+          args: Prisma.PocketClaimCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PocketClaimCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PocketClaimPayload>[]
+        }
+        delete: {
+          args: Prisma.PocketClaimDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PocketClaimPayload>
+        }
+        update: {
+          args: Prisma.PocketClaimUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PocketClaimPayload>
+        }
+        deleteMany: {
+          args: Prisma.PocketClaimDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PocketClaimUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PocketClaimUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PocketClaimPayload>[]
+        }
+        upsert: {
+          args: Prisma.PocketClaimUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PocketClaimPayload>
+        }
+        aggregate: {
+          args: Prisma.PocketClaimAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePocketClaim>
+        }
+        groupBy: {
+          args: Prisma.PocketClaimGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PocketClaimGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PocketClaimCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PocketClaimCountAggregateOutputType> | number
+        }
+      }
+    }
+    ToyType: {
+      payload: Prisma.$ToyTypePayload<ExtArgs>
+      fields: Prisma.ToyTypeFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ToyTypeFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ToyTypePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ToyTypeFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ToyTypePayload>
+        }
+        findFirst: {
+          args: Prisma.ToyTypeFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ToyTypePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ToyTypeFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ToyTypePayload>
+        }
+        findMany: {
+          args: Prisma.ToyTypeFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ToyTypePayload>[]
+        }
+        create: {
+          args: Prisma.ToyTypeCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ToyTypePayload>
+        }
+        createMany: {
+          args: Prisma.ToyTypeCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ToyTypeCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ToyTypePayload>[]
+        }
+        delete: {
+          args: Prisma.ToyTypeDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ToyTypePayload>
+        }
+        update: {
+          args: Prisma.ToyTypeUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ToyTypePayload>
+        }
+        deleteMany: {
+          args: Prisma.ToyTypeDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ToyTypeUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ToyTypeUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ToyTypePayload>[]
+        }
+        upsert: {
+          args: Prisma.ToyTypeUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ToyTypePayload>
+        }
+        aggregate: {
+          args: Prisma.ToyTypeAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateToyType>
+        }
+        groupBy: {
+          args: Prisma.ToyTypeGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ToyTypeGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ToyTypeCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ToyTypeCountAggregateOutputType> | number
+        }
+      }
+    }
+    Transaction: {
+      payload: Prisma.$TransactionPayload<ExtArgs>
+      fields: Prisma.TransactionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TransactionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TransactionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TransactionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TransactionPayload>
+        }
+        findFirst: {
+          args: Prisma.TransactionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TransactionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TransactionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TransactionPayload>
+        }
+        findMany: {
+          args: Prisma.TransactionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TransactionPayload>[]
+        }
+        create: {
+          args: Prisma.TransactionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TransactionPayload>
+        }
+        createMany: {
+          args: Prisma.TransactionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TransactionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TransactionPayload>[]
+        }
+        delete: {
+          args: Prisma.TransactionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TransactionPayload>
+        }
+        update: {
+          args: Prisma.TransactionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TransactionPayload>
+        }
+        deleteMany: {
+          args: Prisma.TransactionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TransactionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TransactionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TransactionPayload>[]
+        }
+        upsert: {
+          args: Prisma.TransactionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TransactionPayload>
+        }
+        aggregate: {
+          args: Prisma.TransactionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTransaction>
+        }
+        groupBy: {
+          args: Prisma.TransactionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TransactionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TransactionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TransactionCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1130,12 +1430,70 @@ export const ParticipantSpinScalarFieldEnum = {
 export type ParticipantSpinScalarFieldEnum = (typeof ParticipantSpinScalarFieldEnum)[keyof typeof ParticipantSpinScalarFieldEnum]
 
 
+export const PocketScalarFieldEnum = {
+  id: 'id',
+  title: 'title',
+  totalAmount: 'totalAmount',
+  totalMembers: 'totalMembers',
+  remainingAmount: 'remainingAmount',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PocketScalarFieldEnum = (typeof PocketScalarFieldEnum)[keyof typeof PocketScalarFieldEnum]
+
+
+export const PocketClaimScalarFieldEnum = {
+  id: 'id',
+  pocketId: 'pocketId',
+  userId: 'userId',
+  amount: 'amount',
+  createdAt: 'createdAt'
+} as const
+
+export type PocketClaimScalarFieldEnum = (typeof PocketClaimScalarFieldEnum)[keyof typeof PocketClaimScalarFieldEnum]
+
+
+export const ToyTypeScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  emoji: 'emoji',
+  value: 'value',
+  gripStrength: 'gripStrength',
+  createdAt: 'createdAt'
+} as const
+
+export type ToyTypeScalarFieldEnum = (typeof ToyTypeScalarFieldEnum)[keyof typeof ToyTypeScalarFieldEnum]
+
+
+export const TransactionScalarFieldEnum = {
+  id: 'id',
+  type: 'type',
+  amount: 'amount',
+  description: 'description',
+  senderId: 'senderId',
+  receiverId: 'receiverId',
+  referenceId: 'referenceId',
+  createdAt: 'createdAt'
+} as const
+
+export type TransactionScalarFieldEnum = (typeof TransactionScalarFieldEnum)[keyof typeof TransactionScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const NullsOrder = {
+  first: 'first',
+  last: 'last'
+} as const
+
+export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 
 
 
@@ -1274,6 +1632,10 @@ export type GlobalOmitConfig = {
   eventContribution?: Prisma.EventContributionOmit
   spinWheel?: Prisma.SpinWheelOmit
   participantSpin?: Prisma.ParticipantSpinOmit
+  pocket?: Prisma.PocketOmit
+  pocketClaim?: Prisma.PocketClaimOmit
+  toyType?: Prisma.ToyTypeOmit
+  transaction?: Prisma.TransactionOmit
 }
 
 /* Types for Logging */
